@@ -12,22 +12,14 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import re
 import sys
 import time
-from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from app.store import store  # noqa: E402
-
-TOKEN_RE = re.compile(r"[a-zA-Zа-яА-ЯёЁ0-9]{3,}")
-
-
-def tokenize(text: str) -> list[str]:
-    return TOKEN_RE.findall((text or "").lower())
 
 
 def dcg(rels: list[int], k: int = 10) -> float:
@@ -55,36 +47,7 @@ def precision_at_k(ranked_ids: list[str], relevant: set[str], k: int = 10) -> fl
 
 def bm25_rank(query: str, top_n: int = 10) -> list[str]:
     """Простой BM25 по title+abstract (baseline для табл. гл. 5)."""
-    q_tokens = tokenize(query)
-    if not q_tokens or not store.papers:
-        return []
-    docs = {
-        pid: tokenize(f"{p.title} {p.abstract}")
-        for pid, p in store.papers.items()
-    }
-    N = len(docs)
-    df: Counter[str] = Counter()
-    for toks in docs.values():
-        for t in set(toks):
-            df[t] += 1
-    avgdl = sum(len(t) for t in docs.values()) / max(1, N)
-    k1, b = 1.2, 0.75
-    scores: dict[str, float] = {}
-    q_tf = Counter(q_tokens)
-    for pid, toks in docs.items():
-        tf = Counter(toks)
-        dl = len(toks) or 1
-        score = 0.0
-        for term, qf in q_tf.items():
-            n_q = df.get(term, 0)
-            if n_q == 0:
-                continue
-            idf = math.log(1 + (N - n_q + 0.5) / (n_q + 0.5))
-            f = tf.get(term, 0)
-            denom = f + k1 * (1 - b + b * dl / avgdl)
-            score += idf * (f * (k1 + 1) / denom) * qf
-        if score > 0:
-            scores[pid] = score
+    scores = store.bm25_scores(query)
     return [pid for pid, _ in sorted(scores.items(), key=lambda x: x[1], reverse=True)[:top_n]]
 
 

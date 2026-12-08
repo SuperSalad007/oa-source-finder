@@ -1,0 +1,493 @@
+{
+  "search_backend": "hybrid",
+  "papers": 1514,
+  "queries": [
+    {
+      "query": "семантический поиск научных публикаций",
+      "results": [
+        {
+          "rank": 1,
+          "paper_id": "cyberleninka:geneticheskiy-algoritm-dlya-uluchsheniya-kachestva-semanticheskogo-poiska-po-tekstam-nauchnyh-publikatsiy",
+          "title": "Генетический алгоритм для улучшения качества семантического поиска по текстам научных публикаций",
+          "year": 2015,
+          "score": 0.7312,
+          "relevance": "medium",
+          "signal": "abstract",
+          "abstract": "Предлагаются эвристики, учитывающие традиционную структуру научной публикации и улучшающие качество семантического поиска.",
+          "fits": true
+        },
+        {
+          "rank": 2,
+          "paper_id": "cyberleninka:semanticheskiy-poisk-s-ispolzovaniem-geneticheskih-operatorov",
+          "title": "Семантический поиск с использованием генетических операторов",
+          "year": 2017,
+          "score": 0.607,
+          "relevance": "medium",
+          "signal": "abstract",
+          "abstract": "Для решения проблем формулировки запросов пользователей и междисциплинарности понятий предлагается использовать семантический поиск. Предлагаемый в статье подход реализации семантического поиска применим к большим объёмам текстовых данных и основан на использовании генетического алгоритма.",
+          "fits": true
+        },
+        {
+          "rank": 3,
+          "paper_id": "cyberleninka:semanticheskiy-poisk-problemy-i-tehnologii",
+          "title": "Семантический поиск: проблемы и технологии",
+          "year": 2012,
+          "score": 0.5951,
+          "relevance": "medium",
+          "signal": "abstract+body",
+          "abstract": "Рассматриваются проблемы и общий алгоритм работы семантического поиска. Описаны отличительные особенности алгоритма семантического поиска. Выявлены существующие проблемы реализации семантических поисковых систем.",
+          "fits": true
+        },
+        {
+          "rank": 4,
+          "paper_id": "cyberleninka:semanticheskiy-poisk-v-semantic-web",
+          "title": "Семантический поиск в Semantic Web",
+          "year": 2016,
+          "score": 0.5379,
+          "relevance": "medium",
+          "signal": "abstract+body",
+          "abstract": "Представлен механизм семантического поиска, основанного на сочетании методов распространения активации с традиционными поисковыми механизмами. Большинство пользователей привыкли выражать свои информационные потребности с точки зрения ключевых слов.",
+          "fits": true
+        },
+        {
+          "rank": 5,
+          "paper_id": "cyberleninka:razrabotka-ontologicheskoy-modeli-informatsionnoy-potrebnosti-polzovatelya-pri-semanticheskom-poiske",
+          "title": "Разработка онтологической модели информационной потребности пользователя при семантическом поиске",
+          "year": 2014,
+          "score": 0.5073,
+          "relevance": "medium",
+          "signal": "abstract",
+          "abstract": "В статье рассматриваются разработка онтологической модели информационной потребности пользователя, для удовлетворения которой производится семантический поиск. Предложена ее структура (основные компоненты пользователи и их персональные программные агенты, информационные ресурсы, онтологии предметных областей, информационные объекты и т.д., а также связи между этими компонентами), средства пополнения и усовершенствования этой модели, включая метод ее использования при семантическом поиске. Обосновывается целесообразность онтологического подхода к построению такой модели, отображающей как персональную (об отдельных пользователях), так и коллаборативную (о группах пользователей) информацию. Для",
+          "fits": true
+        },
+        {
+          "rank": 6,
+          "paper_id": "cyberleninka:obzor-algoritmov-semanticheskogo-poiska-po-tekstovym-dokumentam",
+          "title": "Обзор алгоритмов семантического поиска по текстовым документам",
+          "year": 2024,
+          "score": 0.4878,
+          "relevance": "medium",
+          "signal": "abstract+body",
+          "abstract": "Семантический поиск представляет собой современный подход к информационному поиску, основанный на понимании смысла и контекста запросов, что позволяет предлагать более релевантные результаты по сравнению с традиционными методами поиска основанными на совпадении ключевых слов. Использование технологий обработки естественного языка, таких как архитектура Transformer и большие предобученные языковые модели значительно улучшило качество семантического поиска. Данные модели продемонстрировали высокие результаты в различных бенчмарках, что привело к их широкому применению во множестве приложений. Основные преимущества семантического поиска включают более высокий уровень точности и релевантности ре",
+          "fits": true
+        },
+        {
+          "rank": 7,
+          "paper_id": "cyberleninka:poisk-v-semanticheskih-elektronnyh-bibliotekah",
+          "title": "Поиск в семантических электронных библиотеках",
+          "year": 2013,
+          "score": 0.447,
+          "relevance": "medium",
+          "signal": "abstract",
+          "abstract": "Рассматриваются четыре вида поиска на основе использования семантических технологий в электронных библиотеках, анализируются возможные варианты их применения, объясняются решаемые с их помощью задачи и предлагаются новые методы реализации.",
+          "fits": true
+        },
+        {
+          "rank": 8,
+          "paper_id": "cyberleninka:semanticheskiy-analizator-i-zadacha-informatsionnogo-poiska-1",
+          "title": "Семантический анализатор и задача информационного поиска",
+          "year": 2005,
+          "score": 0.4256,
+          "relevance": "medium",
+          "signal": "abstract",
+          "abstract": "Рассматривается один из возможных способов применения семантического анализатора Тузова в задаче информационного поиска. Кратко обсуждается задача информационного поиска, описываются существующие настольные системы, их достоинства и недостатки.",
+          "fits": true
+        },
+        {
+          "rank": 9,
+          "paper_id": "cyberleninka:analiz-metodov-semanticheskogo-poiska-informatsionnyh-resursov",
+          "title": "Анализ методов семантического поиска информационных ресурсов",
+          "year": 2014,
+          "score": 0.3882,
+          "relevance": "medium",
+          "signal": "abstract",
+          "abstract": "Описывается методика смыслового отбора пертинентных информационных ресурсов на основе бионического подхода и метода онтологий. В ее основу положены методы семантического анализа лексических единиц, методы статистического анализа и технологии интеллектуального анализа данных. Рассматриваются биологические особенности мыслительной деятельности головного мозга. Работа ориентирована на реализацию проблемы автоматизации процесса повышения компетенции эксперта в предметно-ориентированной области знаний",
+          "fits": true
+        },
+        {
+          "rank": 10,
+          "paper_id": "arxiv:2610.15837",
+          "title": "KhyontekAI at CheckThat! 2026: Multilingual Dense Retrieval and Cross-Encoder Reranking for Scientific Web Claims",
+          "year": 2026,
+          "score": 0.3867,
+          "relevance": "medium",
+          "signal": "abstract+body",
+          "abstract": "Scientific claims shared through social media platforms frequently reference research findings without explicitly linking to the corresponding scientific publications. Automatically retrieving the correct scientific source for such claims is a challenging multilingual retrieval problem involving semantic matching, paraphrasing, noisy social media text, and cross-domain language variation. In this work, we present a multilingual two-stage retrieval framework for CLEF 2026 CheckThat! Task 1 on Source Retrieval for Scientific Web Claims. Our system combines fine-tuned dense retrieval models with cross-encoder reranking for improving multilingual scientific document retrieval. We evaluate multip",
+          "fits": true
+        }
+      ]
+    },
+    {
+      "query": "semantic search of scientific publications",
+      "results": [
+        {
+          "rank": 1,
+          "paper_id": "arxiv:2604.25605",
+          "title": "Health System Scale Semantic Search Across Unstructured Clinical Notes",
+          "year": 2026,
+          "score": 0.6225,
+          "relevance": "high",
+          "signal": "abstract+body",
+          "abstract": "Introduction: Semantic search, which retrieves documents based on conceptual similarity rather than keywords, offers advantages for retrieval of clinical information. However, deploying semantic search across health systems, comprising hundreds of millions of clinical notes, presents formidable engineering, cost, and governance challenges that have prevented institutional adoption. Methods: We deployed a semantic search system at a large children's hospital indexing 166 million clinical notes (484 million embedding vectors) from 1.68 million patients. The system uses instruction-tuned qwen3-embedding-0.6B embeddings, stores vectors with storage-optimized indexing, maintains full-text metadat",
+          "fits": true
+        },
+        {
+          "rank": 2,
+          "paper_id": "arxiv:1102.0831",
+          "title": "Intelligent Semantic Web Search Engines: A Brief Survey",
+          "year": 2011,
+          "score": 0.5334,
+          "relevance": "high",
+          "signal": "abstract+body",
+          "abstract": "The World Wide Web (WWW) allows the people to share the information (data) from the large database repositories globally. The amount of information grows billions of databases. We need to search the information will specialize tools known generically search engine. There are many of search engines available today, retrieving meaningful information is difficult. However to overcome this problem in search engines to retrieve meaningful information intelligently, semantic web technologies are playing a major role. In this paper we present survey on the search engine generations and the role of search engines in intelligent web and semantic search technologies.",
+          "fits": true
+        },
+        {
+          "rank": 3,
+          "paper_id": "arxiv:1603.00260",
+          "title": "Event Search and Analytics: Detecting Events in Semantically Annotated Corpora for Search and Analytics",
+          "year": 2016,
+          "score": 0.5182,
+          "relevance": "medium",
+          "signal": "abstract+body",
+          "abstract": "In this article, I present the questions that I seek to answer in my PhD research. I posit to analyze natural language text with the help of semantic annotations and mine important events for navigating large text corpora. Semantic annotations such as named entities, geographic locations, and temporal expressions can help us mine events from the given corpora. These events thus provide us with useful means to discover the locked knowledge in them. I pose three problems that can help unlock this knowledge vault in semantically annotated text corpora: i. identifying important events; ii. semantic search; and iii. event analytics.",
+          "fits": true
+        },
+        {
+          "rank": 4,
+          "paper_id": "cyberleninka:geneticheskiy-algoritm-dlya-uluchsheniya-kachestva-semanticheskogo-poiska-po-tekstam-nauchnyh-publikatsiy",
+          "title": "Генетический алгоритм для улучшения качества семантического поиска по текстам научных публикаций",
+          "year": 2015,
+          "score": 0.4889,
+          "relevance": "medium",
+          "signal": "abstract",
+          "abstract": "Предлагаются эвристики, учитывающие традиционную структуру научной публикации и улучшающие качество семантического поиска.",
+          "fits": true
+        },
+        {
+          "rank": 5,
+          "paper_id": "arxiv:2309.05113",
+          "title": "Personalized Search Via Neural Contextual Semantic Relevance Ranking",
+          "year": 2023,
+          "score": 0.4872,
+          "relevance": "medium",
+          "signal": "abstract+body",
+          "abstract": "Existing neural relevance models do not give enough consideration for query and item context information which diversifies the search results to adapt for personal preference. To bridge this gap, this paper presents a neural learning framework to personalize document ranking results by leveraging the signals to capture how the document fits into users' context. In particular, it models the relationships between document content and user query context using both lexical representations and semantic embeddings such that the user's intent can be better understood by data enrichment of personalized query context information. Extensive experiments performed on the search dataset, demonstrate the ",
+          "fits": true
+        },
+        {
+          "rank": 6,
+          "paper_id": "cyberleninka:applied-semantic-search-with-microsoft-sql-server-2012",
+          "title": "Applied semantic search with Microsoft sql Server 2012",
+          "year": 2015,
+          "score": 0.4783,
+          "relevance": "medium",
+          "signal": "abstract+body",
+          "abstract": "For more deep analyze SQL Server used for not structural texts.",
+          "fits": true
+        },
+        {
+          "rank": 7,
+          "paper_id": "cyberleninka:the-problem-of-search-recall-in-b2b-diy-product-catalogs-limitations-of-semantic-embeddings-and-an-entityoriented-approach",
+          "title": "The Problem of Search Recall in B2B DIY Product Catalogs: Limitations of Semantic Embeddings and an EntityOriented Approach",
+          "year": 2026,
+          "score": 0.4774,
+          "relevance": "medium",
+          "signal": "abstract+body",
+          "abstract": "This paper examines the challenge of ensuring high search recall in B2B catalogs for DIY products (tools and materials for construction and repair). In practice, B2B search imposes significantly stricter recall requirements than B2C recommendation scenarios, as a substantial proportion of queries correspond to known-item retrieval involving exact SKUs, model numbers, and precise technical specifications. Even minor deviations in identifiers or numeric attributes may render results unusable in professional procurement contexts. The evolution of the search architecture is analyzed, moving from pure dense retrieval based on transformer embeddings (ModernBERT trained with triplet loss) to a hybr",
+          "fits": true
+        },
+        {
+          "rank": 8,
+          "paper_id": "cyberleninka:analiz-metodov-semanticheskogo-poiska-informatsionnyh-resursov",
+          "title": "Анализ методов семантического поиска информационных ресурсов",
+          "year": 2014,
+          "score": 0.4081,
+          "relevance": "medium",
+          "signal": "abstract",
+          "abstract": "Описывается методика смыслового отбора пертинентных информационных ресурсов на основе бионического подхода и метода онтологий. В ее основу положены методы семантического анализа лексических единиц, методы статистического анализа и технологии интеллектуального анализа данных. Рассматриваются биологические особенности мыслительной деятельности головного мозга. Работа ориентирована на реализацию проблемы автоматизации процесса повышения компетенции эксперта в предметно-ориентированной области знаний",
+          "fits": true
+        },
+        {
+          "rank": 9,
+          "paper_id": "cyberleninka:ispolzovanie-ontologiy-v-semanticheskom-poiske",
+          "title": "Использование онтологий в семантическом поиске",
+          "year": 2011,
+          "score": 0.4072,
+          "relevance": "medium",
+          "signal": "abstract",
+          "abstract": "Статья посвящена методам организации семантического поиска в информационно-аналитических системах. В статье рассматривается выбор наиболее оптимального способа построения семантической модели.",
+          "fits": true
+        },
+        {
+          "rank": 10,
+          "paper_id": "cyberleninka:ob-odnom-podhode-k-realizatsii-semanticheskogo-poiska-dokumentov-v-elektronnyh-bibliotekah",
+          "title": "Об одном подходе к реализации семантического поиска документов в электронных библиотеках",
+          "year": 2009,
+          "score": 0.3898,
+          "relevance": "medium",
+          "signal": "abstract",
+          "abstract": "В статье описаны методы и алгоритмы семантического полнотекстового поиска документов в электронных коллекциях.",
+          "fits": true
+        }
+      ]
+    },
+    {
+      "query": "векторный поиск научной литературы",
+      "results": [
+        {
+          "rank": 1,
+          "paper_id": "cyberleninka:primenenie-vektornyh-baz-dannyh-dlya-semanticheskogo-poiska-po-tekstovym-dokumentam",
+          "title": "ПРИМЕНЕНИЕ ВЕКТОРНЫХ БАЗ ДАННЫХ ДЛЯ СЕМАНТИЧЕСКОГО ПОИСКА ПО ТЕКСТОВЫМ ДОКУМЕНТАМ",
+          "year": 2026,
+          "score": 0.6136,
+          "relevance": "medium",
+          "signal": "abstract+body",
+          "abstract": "В статье исследуется применение векторных баз данных для семантического поиска по текстовым документам. Проведён сравнительный анализ моделей эмбеддингов и векторных систем управления базами данных (pgvector, Qdrant, Milvus), предложена архитектура гибридного поиска, сочетающего векторный и ключевой подходы.",
+          "fits": true
+        },
+        {
+          "rank": 2,
+          "paper_id": "cyberleninka:geneticheskiy-algoritm-dlya-uluchsheniya-kachestva-semanticheskogo-poiska-po-tekstam-nauchnyh-publikatsiy",
+          "title": "Генетический алгоритм для улучшения качества семантического поиска по текстам научных публикаций",
+          "year": 2015,
+          "score": 0.6074,
+          "relevance": "medium",
+          "signal": "abstract",
+          "abstract": "Предлагаются эвристики, учитывающие традиционную структуру научной публикации и улучшающие качество семантического поиска.",
+          "fits": true
+        },
+        {
+          "rank": 3,
+          "paper_id": "cyberleninka:semanticheskiy-poisk-s-ispolzovaniem-geneticheskih-operatorov",
+          "title": "Семантический поиск с использованием генетических операторов",
+          "year": 2017,
+          "score": 0.4642,
+          "relevance": "medium",
+          "signal": "abstract",
+          "abstract": "Для решения проблем формулировки запросов пользователей и междисциплинарности понятий предлагается использовать семантический поиск. Предлагаемый в статье подход реализации семантического поиска применим к большим объёмам текстовых данных и основан на использовании генетического алгоритма.",
+          "fits": true
+        },
+        {
+          "rank": 4,
+          "paper_id": "cyberleninka:semanticheskiy-poisk-problemy-i-tehnologii",
+          "title": "Семантический поиск: проблемы и технологии",
+          "year": 2012,
+          "score": 0.4225,
+          "relevance": "medium",
+          "signal": "abstract+body",
+          "abstract": "Рассматриваются проблемы и общий алгоритм работы семантического поиска. Описаны отличительные особенности алгоритма семантического поиска. Выявлены существующие проблемы реализации семантических поисковых систем.",
+          "fits": true
+        },
+        {
+          "rank": 5,
+          "paper_id": "cyberleninka:poisk-v-semanticheskih-elektronnyh-bibliotekah",
+          "title": "Поиск в семантических электронных библиотеках",
+          "year": 2013,
+          "score": 0.408,
+          "relevance": "medium",
+          "signal": "abstract",
+          "abstract": "Рассматриваются четыре вида поиска на основе использования семантических технологий в электронных библиотеках, анализируются возможные варианты их применения, объясняются решаемые с их помощью задачи и предлагаются новые методы реализации.",
+          "fits": true
+        },
+        {
+          "rank": 6,
+          "paper_id": "cyberleninka:proektirovanie-it-arhitektury-sistemy-semanticheskogo-poiska-na-vektornyh-predstavleniyah-teksta-s-primeneniem-qfd-metodologii",
+          "title": "Проектирование ИТ-архитектуры системы семантического поиска на векторных представлениях текста с применением QFD-методологии",
+          "year": 2026,
+          "score": 0.4014,
+          "relevance": "medium",
+          "signal": "abstract",
+          "abstract": "В настоящей работе рассматривается применение методологии структурирования функции качества (QFD) для проектирования ИТ-архитектуры интеллектуальной системы, реализующей семантический поиск и отбор релевантного контекста на основе векторных представлений текста (эмбеддингов). Цель исследования заключается в обеспечении систематического перехода от требований пользователей к измеримым техническим параметрам и обоснованным архитектурным решениям. В качестве основного инструментария использован аппарат «Дома качества»: построены матрицы взаимосвязей между потребительскими ожиданиями и техническими характеристиками, определены целевые значения показателей, выявлены корреляционные зависимости меж",
+          "fits": true
+        },
+        {
+          "rank": 7,
+          "paper_id": "cyberleninka:razrabotka-ontologicheskoy-modeli-informatsionnoy-potrebnosti-polzovatelya-pri-semanticheskom-poiske",
+          "title": "Разработка онтологической модели информационной потребности пользователя при семантическом поиске",
+          "year": 2014,
+          "score": 0.3907,
+          "relevance": "medium",
+          "signal": "abstract",
+          "abstract": "В статье рассматриваются разработка онтологической модели информационной потребности пользователя, для удовлетворения которой производится семантический поиск. Предложена ее структура (основные компоненты пользователи и их персональные программные агенты, информационные ресурсы, онтологии предметных областей, информационные объекты и т.д., а также связи между этими компонентами), средства пополнения и усовершенствования этой модели, включая метод ее использования при семантическом поиске. Обосновывается целесообразность онтологического подхода к построению такой модели, отображающей как персональную (об отдельных пользователях), так и коллаборативную (о группах пользователей) информацию. Для",
+          "fits": true
+        },
+        {
+          "rank": 8,
+          "paper_id": "cyberleninka:obzor-algoritmov-semanticheskogo-poiska-po-tekstovym-dokumentam",
+          "title": "Обзор алгоритмов семантического поиска по текстовым документам",
+          "year": 2024,
+          "score": 0.3807,
+          "relevance": "medium",
+          "signal": "abstract+body",
+          "abstract": "Семантический поиск представляет собой современный подход к информационному поиску, основанный на понимании смысла и контекста запросов, что позволяет предлагать более релевантные результаты по сравнению с традиционными методами поиска основанными на совпадении ключевых слов. Использование технологий обработки естественного языка, таких как архитектура Transformer и большие предобученные языковые модели значительно улучшило качество семантического поиска. Данные модели продемонстрировали высокие результаты в различных бенчмарках, что привело к их широкому применению во множестве приложений. Основные преимущества семантического поиска включают более высокий уровень точности и релевантности ре",
+          "fits": true
+        },
+        {
+          "rank": 9,
+          "paper_id": "cyberleninka:ispolzovanie-ontologicheskoy-modeli-pri-semanticheskom-poiske-informatsionnyh-obektov",
+          "title": "Использование онтологической модели при семантическом поиске информационных объектов",
+          "year": 2015,
+          "score": 0.3676,
+          "relevance": "medium",
+          "signal": "abstract+body",
+          "abstract": "В статье рассматривается моделирование системы интеллектуального взаимодействия между информационными ресурсами и потребителями информации с использованием внешних и внутренних баз знаний. Анализируются существующие подходы к оценке уровня интеллектуальности информационных систем и целесообразность их применения к информационно-поисковым системам. На основе этого анализа предлагается критерий сравнения уровня интеллектуальности различных приложений, который базируется на таких параметрах, как тип и количество обрабатываемых в системе атомарных элементов и связей между ними, а также сложность алгоритма обработки. Разработана онтологическая модель, которая описывает взаимодействие пользователе",
+          "fits": true
+        },
+        {
+          "rank": 10,
+          "paper_id": "cyberleninka:analiz-metodov-semanticheskogo-poiska-informatsionnyh-resursov",
+          "title": "Анализ методов семантического поиска информационных ресурсов",
+          "year": 2014,
+          "score": 0.3348,
+          "relevance": "medium",
+          "signal": "abstract",
+          "abstract": "Описывается методика смыслового отбора пертинентных информационных ресурсов на основе бионического подхода и метода онтологий. В ее основу положены методы семантического анализа лексических единиц, методы статистического анализа и технологии интеллектуального анализа данных. Рассматриваются биологические особенности мыслительной деятельности головного мозга. Работа ориентирована на реализацию проблемы автоматизации процесса повышения компетенции эксперта в предметно-ориентированной области знаний",
+          "fits": true
+        }
+      ]
+    },
+    {
+      "query": "dense retrieval for academic papers",
+      "results": [
+        {
+          "rank": 1,
+          "paper_id": "cyberleninka:comparative-evaluation-of-sparse-dense-and-hybrid-information-retrieval-methods-with-llm-authored-queries-on-a-domain-specific-nlp",
+          "title": "COMPARATIVE EVALUATION OF SPARSE, DENSE, AND HYBRID INFORMATION RETRIEVAL METHODS WITH LLM-AUTHORED QUERIES ON A DOMAIN-SPECIFIC NLP CORPUS",
+          "year": 2026,
+          "score": 0.6652,
+          "relevance": "medium",
+          "signal": "abstract+body",
+          "abstract": "This paper presents a comparative evaluation of eight information retrieval methods – spanning sparse, dense, and hybrid paradigms – on a domain-specific Wikipedia corpus of 1,856 NLP-related articles. Departing from conventional query construction practices, we employ a large language model acting as a domain expert to author 424 naturalistic research queries of four types: factoid, conceptual, comparative, and application. Relevance judgments are assigned through a topic-cluster schema with graded scores (0/1/2), evaluated without relying on external search APIs. Statistical analysis uses bootstrap confidence intervals on mean nDCG and Bonferroni-corrected pairwise significance tests. Reci",
+          "fits": true
+        },
+        {
+          "rank": 2,
+          "paper_id": "arxiv:2403.03516",
+          "title": "Unsupervised Multilingual Dense Retrieval via Generative Pseudo Labeling",
+          "year": 2024,
+          "score": 0.6621,
+          "relevance": "high",
+          "signal": "abstract+body",
+          "abstract": "Dense retrieval methods have demonstrated promising performance in multilingual information retrieval, where queries and documents can be in different languages. However, dense retrievers typically require a substantial amount of paired data, which poses even greater challenges in multilingual scenarios. This paper introduces UMR, an Unsupervised Multilingual dense Retriever trained without any paired data. Our approach leverages the sequence likelihood estimation capabilities of multilingual language models to acquire pseudo labels for training dense retrievers. We propose a two-stage framework which iteratively improves the performance of multilingual dense retrievers. Experimental results",
+          "fits": true
+        },
+        {
+          "rank": 3,
+          "paper_id": "arxiv:2509.09459",
+          "title": "Boosting Data Utilization for Multilingual Dense Retrieval",
+          "year": 2025,
+          "score": 0.6484,
+          "relevance": "high",
+          "signal": "abstract+body",
+          "abstract": "Multilingual dense retrieval aims to retrieve relevant documents across different languages based on a unified retriever model. The challenge lies in aligning representations of different languages in a shared vector space. The common practice is to fine-tune the dense retriever via contrastive learning, whose effectiveness highly relies on the quality of the negative sample and the efficacy of mini-batch data. Different from the existing studies that focus on developing sophisticated model architecture, we propose a method to boost data utilization for multilingual dense retrieval by obtaining high-quality hard negative samples and effective mini-batch data. The extensive experimental resul",
+          "fits": true
+        },
+        {
+          "rank": 4,
+          "paper_id": "arxiv:2108.06279",
+          "title": "On Single and Multiple Representations in Dense Passage Retrieval",
+          "year": 2021,
+          "score": 0.6308,
+          "relevance": "medium",
+          "signal": "abstract+body",
+          "abstract": "The advent of contextualised language models has brought gains in search effectiveness, not just when applied for re-ranking the output of classical weighting models such as BM25, but also when used directly for passage indexing and retrieval, a technique which is called dense retrieval. In the existing literature in neural ranking, two dense retrieval families have become apparent: single representation, where entire passages are represented by a single embedding (usually BERT's [CLS] token, as exemplified by the recent ANCE approach), or multiple representations, where each token in a passage is represented by its own embedding (as exemplified by the recent ColBERT approach). These two fam",
+          "fits": true
+        },
+        {
+          "rank": 5,
+          "paper_id": "arxiv:2610.15837",
+          "title": "KhyontekAI at CheckThat! 2026: Multilingual Dense Retrieval and Cross-Encoder Reranking for Scientific Web Claims",
+          "year": 2026,
+          "score": 0.6203,
+          "relevance": "medium",
+          "signal": "abstract+body",
+          "abstract": "Scientific claims shared through social media platforms frequently reference research findings without explicitly linking to the corresponding scientific publications. Automatically retrieving the correct scientific source for such claims is a challenging multilingual retrieval problem involving semantic matching, paraphrasing, noisy social media text, and cross-domain language variation. In this work, we present a multilingual two-stage retrieval framework for CLEF 2026 CheckThat! Task 1 on Source Retrieval for Scientific Web Claims. Our system combines fine-tuned dense retrieval models with cross-encoder reranking for improving multilingual scientific document retrieval. We evaluate multip",
+          "fits": true
+        },
+        {
+          "rank": 6,
+          "paper_id": "arxiv:2205.02303",
+          "title": "Analysing the Robustness of Dual Encoders for Dense Retrieval Against Misspellings",
+          "year": 2022,
+          "score": 0.6197,
+          "relevance": "high",
+          "signal": "abstract+body",
+          "abstract": "Dense retrieval is becoming one of the standard approaches for document and passage ranking. The dual-encoder architecture is widely adopted for scoring question-passage pairs due to its efficiency and high performance. Typically, dense retrieval models are evaluated on clean and curated datasets. However, when deployed in real-life applications, these models encounter noisy user-generated text. That said, the performance of state-of-the-art dense retrievers can substantially deteriorate when exposed to noisy text. In this work, we study the robustness of dense retrievers against typos in the user question. We observe a significant drop in the performance of the dual-encoder model when encou",
+          "fits": true
+        },
+        {
+          "rank": 7,
+          "paper_id": "arxiv:2601.04395",
+          "title": "The Overlooked Role of Graded Relevance Thresholds in Multilingual Dense Retrieval",
+          "year": 2026,
+          "score": 0.5779,
+          "relevance": "medium",
+          "signal": "abstract+body",
+          "abstract": "Dense retrieval models are typically fine-tuned with contrastive learning objectives that require binary relevance judgments, even though relevance is inherently graded. We analyze how graded relevance scores and the threshold used to convert them into binary labels affect multilingual dense retrieval. Using a multilingual dataset with LLM-annotated relevance scores, we examine monolingual, multilingual mixture, and cross-lingual retrieval scenarios. Our findings show that the optimal threshold varies systematically across languages and tasks, often reflecting differences in resource level. A well-chosen threshold can improve effectiveness, reduce the amount of fine-tuning data required, and",
+          "fits": true
+        },
+        {
+          "rank": 8,
+          "paper_id": "arxiv:2204.02363",
+          "title": "Towards Best Practices for Training Multilingual Dense Retrieval Models",
+          "year": 2022,
+          "score": 0.5729,
+          "relevance": "high",
+          "signal": "abstract+body",
+          "abstract": "Dense retrieval models using a transformer-based bi-encoder design have emerged as an active area of research. In this work, we focus on the task of monolingual retrieval in a variety of typologically diverse languages using one such design. Although recent work with multilingual transformers demonstrates that they exhibit strong cross-lingual generalization capabilities, there remain many open research questions, which we tackle here. Our study is organized as a \"best practices\" guide for training multilingual dense retrieval models, broken down into three main scenarios: where a multilingual transformer is available, but relevance judgments are not available in the language of interest; wh",
+          "fits": true
+        },
+        {
+          "rank": 9,
+          "paper_id": "arxiv:2608.02189",
+          "title": "Disentangled Contrastive Learning for Zero-Shot Multilingual Dense Retrieval",
+          "year": 2026,
+          "score": 0.5727,
+          "relevance": "medium",
+          "signal": "abstract+body",
+          "abstract": "Multilingual dense retrieval aims to handle queries and documents across different languages based on a unified retriever model. The challenge lies in enabling robust retrieval transfer to low-resource languages where annotated retrieval data is often scarce. Although previous studies transfer high-resource supervision to low-resource languages in multilingual semantic representation learning, the shared representation often entangles semantic and linguistic features, which may interfere with optimizing semantic relevance for retrieval. Different from existing methods that focus on learning language-agnostic semantic features under such entanglement, we propose a disentangled contrastive lea",
+          "fits": true
+        },
+        {
+          "rank": 10,
+          "paper_id": "arxiv:2403.10939",
+          "title": "Improving the Robustness of Dense Retrievers Against Typos via Multi-Positive Contrastive Learning",
+          "year": 2024,
+          "score": 0.5341,
+          "relevance": "high",
+          "signal": "abstract+body",
+          "abstract": "Dense retrieval has become the new paradigm in passage retrieval. Despite its effectiveness on typo-free queries, it is not robust when dealing with queries that contain typos. Current works on improving the typo-robustness of dense retrievers combine (i) data augmentation to obtain the typoed queries during training time with (ii) additional robustifying subtasks that aim to align the original, typo-free queries with their typoed variants. Even though multiple typoed variants are available as positive samples per query, some methods assume a single positive sample and a set of negative ones per anchor and tackle the robustifying subtask with contrastive learning; therefore, making insuffici",
+          "fits": true
+        }
+      ]
+    },
+    {
+      "query": "определение понятия госпитализация",
+      "results": [
+        {
+          "rank": 1,
+          "paper_id": "cyberleninka:izuchenie-nauchnyh-istochnikov-na-predmet-nalichiya-i-raskrytiya-v-nih-opredeleniya-ponyatiya-gospitalizatsiya",
+          "title": "Изучение научных источников на предмет наличия и раскрытия в них определения понятия \"госпитализация\"",
+          "year": 2024,
+          "score": 0.5011,
+          "relevance": "medium",
+          "signal": "abstract+body",
+          "abstract": "Поиск осуществлялся с учетом морфологических форм семантической единицы &quot;госпитализация&quot; в названиях публикаций, аннотациях, ключевых словах статей в журналах, книгах, материалах конференций, депонированных рукописях, наборах данных, диссертациях, отчетах, патентах, грантах, опубликованных в период с 01.01.2013 по 14.12.2024 и размещенных в научной",
+          "fits": true
+        },
+        {
+          "rank": 2,
+          "paper_id": "cyberleninka:modelirovanie-terminologicheskogo-potentsiala-ponyatiya-kompressiya",
+          "title": "МОДЕЛИРОВАНИЕ ТЕРМИНОЛОГИЧЕСКОГО ПОТЕНЦИАЛА ПОНЯТИЯ \"КОМПРЕССИЯ\"",
+          "year": 2020,
+          "score": 0.3337,
+          "relevance": "medium",
+          "signal": "abstract+body",
+          "abstract": "В статье предлагается обзор научных публикаций, в которых встречается понятие «компрессия». Актуальность исследования данного термина обусловлена его интегративной и междисциплинарной природой.",
+          "fits": false
+        }
+      ]
+    }
+  ]
+}
