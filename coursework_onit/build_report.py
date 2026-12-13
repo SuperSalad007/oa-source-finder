@@ -659,7 +659,7 @@ def chapter5(doc: Document, github_url: str):
         doc,
         "Один процесс Uvicorn обслуживает REST API и статику UI. Рядом на диске: store.sqlite3, каталог Chroma, кэш PDF и кэш модели. Браузер работает только с localhost:8080; внешние вызовы выполняет сервер.",
     )
-    add_figure(doc, ASSETS / "deployment.png", "Рисунок 5.1 — Схема запуска (см. также рис. 2.5)", width_cm=14)
+    add_figure(doc, ASSETS / "launch_arch.png", "Рисунок 5.1 — Архитектура запуска прототипа", width_cm=15)
 
     add_sub(doc, "5.4. Обновление приложения")
     add_para(

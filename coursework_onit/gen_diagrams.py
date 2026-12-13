@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -25,20 +26,50 @@ def _font(size: int = 16) -> ImageFont.ImageFont:
 def _box(draw: ImageDraw.ImageDraw, xy, text, font, fill="#FFFFFF", outline="#1a1a1a", radius=8):
     x0, y0, x1, y1 = xy
     draw.rounded_rectangle(xy, radius=radius, fill=fill, outline=outline, width=2)
-    # center text
-    bbox = draw.textbbox((0, 0), text, font=font)
-    tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-    tx = x0 + (x1 - x0 - tw) / 2
-    ty = y0 + (y1 - y0 - th) / 2
-    draw.text((tx, ty), text, fill="#111111", font=font)
+    lines = text.split("\n")
+    line_heights = []
+    widths = []
+    for line in lines:
+        bbox = draw.textbbox((0, 0), line, font=font)
+        widths.append(bbox[2] - bbox[0])
+        line_heights.append(bbox[3] - bbox[1])
+    total_h = sum(line_heights) + max(0, len(lines) - 1) * 4
+    ty = y0 + (y1 - y0 - total_h) / 2
+    for line, tw, th in zip(lines, widths, line_heights):
+        tx = x0 + (x1 - x0 - tw) / 2
+        draw.text((tx, ty), line, fill="#111111", font=font)
+        ty += th + 4
+
+
+def _arrow(draw: ImageDraw.ImageDraw, a, b, label: str = "", font=None):
+    _line(draw, a, b)
+    x0, y0 = a
+    x1, y1 = b
+    ang = math.atan2(y1 - y0, x1 - x0)
+    size = 9
+    p1 = (x1 - size * math.cos(ang - 0.4), y1 - size * math.sin(ang - 0.4))
+    p2 = (x1 - size * math.cos(ang + 0.4), y1 - size * math.sin(ang + 0.4))
+    draw.polygon([b, p1, p2], fill="#333333")
+    if label and font is not None:
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+        draw.text((mx - 20, my - 18), label, fill="#555555", font=font)
 
 
 def _ellipse(draw: ImageDraw.ImageDraw, xy, text, font, fill="#E8F1FF", outline="#1a1a1a"):
     draw.ellipse(xy, fill=fill, outline=outline, width=2)
     x0, y0, x1, y1 = xy
-    bbox = draw.textbbox((0, 0), text, font=font)
-    tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-    draw.text((x0 + (x1 - x0 - tw) / 2, y0 + (y1 - y0 - th) / 2), text, fill="#111111", font=font)
+    lines = text.split("\n")
+    heights = []
+    widths = []
+    for line in lines:
+        bbox = draw.textbbox((0, 0), line, font=font)
+        widths.append(bbox[2] - bbox[0])
+        heights.append(bbox[3] - bbox[1])
+    total_h = sum(heights) + max(0, len(lines) - 1) * 3
+    ty = y0 + (y1 - y0 - total_h) / 2
+    for line, tw, th in zip(lines, widths, heights):
+        draw.text((x0 + (x1 - x0 - tw) / 2, ty), line, fill="#111111", font=font)
+        ty += th + 3
 
 
 def _line(draw: ImageDraw.ImageDraw, a, b):
@@ -246,8 +277,205 @@ def make_sequence_search() -> Path:
     return path
 
 
+def make_components() -> Path:
+    """Component diagram in the same flat style as the other coursework figures."""
+    w, h = 1200, 780
+    img = Image.new("RGB", (w, h), "#FFFFFF")
+    draw = ImageDraw.Draw(img)
+    title_f = _font(22)
+    f = _font(14)
+    small = _font(12)
+
+    draw.text((30, 18), "Диаграмма компонентов — OA Source Finder", fill="#111", font=title_f)
+
+    # Client package
+    draw.rounded_rectangle((40, 70, 280, 280), radius=12, outline="#555555", width=2)
+    draw.text((100, 82), "Клиент", fill="#333", font=f)
+    _box(draw, (70, 120, 250, 190), "WebClient", f, fill="#F7FBFF")
+    draw.text((80, 210), "UI: поиск, CCS,", fill="#555", font=small)
+    draw.text((80, 230), "топ-10, статистика", fill="#555", font=small)
+
+    # Server package
+    draw.rounded_rectangle((320, 70, 1160, 720), radius=12, outline="#555555", width=2)
+    draw.text((520, 82), "Сервер приложения (FastAPI)", fill="#333", font=f)
+
+    # API gateway
+    _box(draw, (480, 120, 720, 175), "ApiGateway", f, fill="#E8F1FF")
+
+    # Core services row
+    services = [
+        (360, 220, 520, 275, "IngestService"),
+        (550, 220, 710, 275, "SearchService"),
+        (740, 220, 900, 275, "StatsService"),
+    ]
+    for box in services:
+        _box(draw, box[:4], box[4], f, fill="#F7FBFF")
+
+    # Support components
+    support = [
+        (360, 340, 540, 400, "OAConnectors"),
+        (560, 340, 740, 400, "ChunkingService"),
+        (760, 340, 960, 400, "EmbeddingService"),
+        (980, 340, 1140, 400, "CcsMatcher"),
+        (420, 460, 640, 520, "MetadataStore\n(SQLite)"),
+        (700, 460, 960, 520, "VectorIndex\n(Chroma)"),
+    ]
+    for box in support:
+        _box(draw, box[:4], box[4], small, fill="#FFFFFF")
+
+    # Notes under connectors / stores
+    draw.text((360, 545), "arXiv · OpenAlex · S2 · КиберЛенинка", fill="#555", font=small)
+    draw.text((420, 560), "Paper / Chunk / CCSNode", fill="#555", font=small)
+    draw.text((700, 560), "индекс CCS + индекс чанков", fill="#555", font=small)
+
+    # Connections (simplified, readable)
+    _arrow(draw, (250, 155), (480, 148), "HTTP API", small)
+    _arrow(draw, (600, 175), (440, 220), "", small)
+    _arrow(draw, (600, 175), (630, 220), "", small)
+    _arrow(draw, (600, 175), (820, 220), "", small)
+
+    _arrow(draw, (440, 275), (450, 340), "", small)
+    _arrow(draw, (440, 275), (650, 340), "", small)
+    _arrow(draw, (440, 275), (860, 340), "", small)
+    _arrow(draw, (630, 275), (860, 340), "", small)
+    _arrow(draw, (630, 275), (1060, 340), "", small)
+    _arrow(draw, (630, 275), (530, 460), "", small)
+    _arrow(draw, (630, 275), (830, 460), "", small)
+    _arrow(draw, (820, 275), (530, 460), "", small)
+    _arrow(draw, (450, 400), (530, 460), "", small)
+    _arrow(draw, (650, 400), (830, 460), "", small)
+    _arrow(draw, (860, 400), (830, 460), "", small)
+
+    draw.text(
+        (360, 620),
+        "Два контура: CCS (рубрики темы) и чанки статей (ранг публикаций) не смешиваются в одной формуле.",
+        fill="#333",
+        font=small,
+    )
+    draw.text(
+        (360, 650),
+        "ApiGateway принимает /search, /stats, /ingest/* и делегирует сервисам.",
+        fill="#333",
+        font=small,
+    )
+
+    path = OUT / "components.png"
+    img.save(path)
+    return path
+
+
+def make_deployment() -> Path:
+    """Deployment diagram matching the coursework figure style."""
+    w, h = 1200, 700
+    img = Image.new("RGB", (w, h), "#FFFFFF")
+    draw = ImageDraw.Draw(img)
+    title_f = _font(22)
+    f = _font(14)
+    small = _font(12)
+
+    draw.text((30, 18), "Диаграмма развёртывания прототипа (локальный стенд)", fill="#111", font=title_f)
+
+    # ClientPC
+    draw.rounded_rectangle((40, 80, 320, 360), radius=12, outline="#555555", width=2, fill="#FFFFFF")
+    draw.text((120, 95), "ClientPC", fill="#333", font=f)
+    _box(draw, (70, 140, 290, 220), "WebBrowser", f, fill="#E8F1FF")
+    _box(draw, (90, 250, 270, 320), "frontend\n(статика)", small, fill="#F7FBFF")
+
+    # ApplicationServer
+    draw.rounded_rectangle((380, 80, 820, 620), radius=12, outline="#555555", width=2, fill="#FFFFFF")
+    draw.text((500, 95), "ApplicationServer", fill="#333", font=f)
+    _box(draw, (420, 140, 780, 200), "Uvicorn (Python runtime)", f, fill="#E8F1FF")
+    _box(draw, (440, 230, 620, 300), "app\n(FastAPI)", small, fill="#F7FBFF")
+    _box(draw, (640, 230, 780, 300), "раздача\nfrontend /", small, fill="#F7FBFF")
+
+    _box(draw, (440, 340, 620, 410), "corpus.sqlite\n(метаданные)", small, fill="#FFFFFF")
+    _box(draw, (640, 340, 780, 410), "chroma/\n(векторы)", small, fill="#FFFFFF")
+    _box(draw, (500, 450, 740, 520), "minilm-cache\n(Sentence-Transformers)", small, fill="#FFFFFF")
+
+    draw.text((420, 545), "манифест app: ApiGateway, Ingest, Search,", fill="#555", font=small)
+    draw.text((420, 565), "Stats, Chunking, Embedding, CCS, Connectors…", fill="#555", font=small)
+
+    # External OA
+    draw.rounded_rectangle((880, 80, 1160, 420), radius=12, outline="#555555", width=2, fill="#FFFFFF")
+    draw.text((930, 95), "External OA APIs", fill="#333", font=f)
+    apis = [
+        (910, 140, 1130, 190, "arXiv API"),
+        (910, 210, 1130, 260, "OpenAlex API"),
+        (910, 280, 1130, 330, "Semantic Scholar"),
+        (910, 350, 1130, 400, "КиберЛенинка"),
+    ]
+    for box in apis:
+        _box(draw, box[:4], box[4], small, fill="#F7FBFF")
+
+    _arrow(draw, (320, 180), (380, 170), "HTTP :8080", small)
+    _arrow(draw, (820, 260), (880, 250), "HTTPS", small)
+
+    draw.text(
+        (40, 640),
+        "Один хост: браузер ↔ Uvicorn :8080 ↔ SQLite/Chroma; исходящие HTTPS к OA-провайдерам.",
+        fill="#333",
+        font=small,
+    )
+
+    path = OUT / "deployment.png"
+    img.save(path)
+    return path
+
+
+def make_launch_arch() -> Path:
+    """Local launch architecture for chapter 5 (same visual style)."""
+    w, h = 1100, 560
+    img = Image.new("RGB", (w, h), "#FFFFFF")
+    draw = ImageDraw.Draw(img)
+    title_f = _font(22)
+    f = _font(14)
+    small = _font(12)
+
+    draw.text((30, 18), "Архитектура запуска прототипа (локально)", fill="#111", font=title_f)
+
+    # User / browser
+    _ellipse(draw, (40, 160, 200, 300), "Пользователь\n/ браузер", small)
+    _box(draw, (240, 180, 420, 280), "http://127.0.0.1:8080/", f, fill="#E8F1FF")
+
+    # Uvicorn process
+    draw.rounded_rectangle((460, 80, 860, 480), radius=12, outline="#555555", width=2)
+    draw.text((560, 95), "Один процесс Uvicorn", fill="#333", font=f)
+    _box(draw, (500, 140, 820, 210), "FastAPI app\nREST + раздача UI", f, fill="#F7FBFF")
+    _box(draw, (500, 240, 660, 320), "SQLite\nstore.sqlite3", small, fill="#FFFFFF")
+    _box(draw, (680, 240, 820, 320), "Chroma\nвекторы", small, fill="#FFFFFF")
+    _box(draw, (540, 350, 780, 430), "кэш MiniLM +\nPDF-файлы", small, fill="#FFFFFF")
+
+    # External
+    draw.rounded_rectangle((900, 140, 1060, 400), radius=12, outline="#555555", width=2)
+    draw.text((920, 155), "Internet", fill="#333", font=small)
+    _box(draw, (920, 190, 1040, 240), "OA API", small, fill="#F7FBFF")
+    _box(draw, (920, 260, 1040, 310), "модель\n(1-й раз)", small, fill="#F7FBFF")
+
+    _arrow(draw, (200, 230), (240, 230), "открыть", small)
+    _arrow(draw, (420, 230), (500, 175), "HTTP", small)
+    _arrow(draw, (820, 175), (900, 220), "HTTPS", small)
+
+    draw.text(
+        (40, 500),
+        "Запуск: python -m uvicorn app.main:app --host 127.0.0.1 --port 8080  (из prototype/backend)",
+        fill="#333",
+        font=small,
+    )
+
+    path = OUT / "launch_arch.png"
+    img.save(path)
+    return path
+
+
 def main() -> None:
-    paths = [make_usecase(), make_er(), make_sequence_search()]
+    paths = [
+        make_usecase(),
+        make_er(),
+        make_sequence_search(),
+        make_components(),
+        make_deployment(),
+        make_launch_arch(),
+    ]
     for p in paths:
         print(p)
 
