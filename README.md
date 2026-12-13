@@ -1,18 +1,32 @@
-# Диплом: ИС подбора релевантных научных источников
+# OA Source Finder
 
-Прототип информационной системы для автоматизированного подбора **открытых (OA)** научных публикаций по теме исследования: реальный ingest (arXiv / OpenAlex / Semantic Scholar / КиберЛенинка), полный текст, CCS и семантический поиск.
+Прототип информационной системы для автоматизированного подбора **открытых (OA)** научных публикаций по теме исследования: ingest (arXiv / OpenAlex / Semantic Scholar / КиберЛенинка), полный текст, ACM CCS и гибридный семантический поиск.
+
+## Быстрый старт (прототип)
+
+```powershell
+git clone https://github.com/SuperSalad007/oa-source-finder.git
+cd oa-source-finder\prototype\backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8080
+```
+
+UI: http://127.0.0.1:8080/
+
+Подробнее: [`prototype/README.md`](prototype/README.md).
+
+## Структура репозитория
 
 | Каталог | Назначение |
 |---------|------------|
-| [`thesis/`](thesis/) | Текст ВКР на LaTeX (править `chapters/*.tex`) |
-| [`prototype/`](prototype/) | Каркас клиента и сервера |
+| [`prototype/`](prototype/) | Клиент и сервер MVP |
+| [`docs/`](docs/) | Архитектура и PlantUML |
+| [`thesis/`](thesis/) | Текст ВКР (LaTeX) |
+| [`coursework_onit/`](coursework_onit/) | Курсовой отчёт по ОНИТ |
 
-Удалённый репозиторий (приватный, Cursor Origin):  
-https://cursor.com/codebase/gizzatkulova-d-n/oa-source-finder  
-`origin` → `https://origin.cursor.com/gizzatkulova-d-n/oa-source-finder.git`
+## Ссылки
 
-См. также:
-
-- архитектура и UML-диаграммы — [`docs/architecture.md`](docs/architecture.md)
-- сборка и стиль текста — [`thesis/README.md`](thesis/README.md)
-- запуск прототипа — [`prototype/README.md`](prototype/README.md)
+- GitHub: https://github.com/SuperSalad007/oa-source-finder
+- Архитектура: [`docs/architecture.md`](docs/architecture.md)
