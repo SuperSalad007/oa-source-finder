@@ -4,14 +4,34 @@ from __future__ import annotations
 
 import logging
 import math
+import os
 from pathlib import Path
 from typing import Any
 
 logger = logging.getLogger(__name__)
 
 MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-CHROMA_DIR = Path(__file__).resolve().parents[1] / "data" / "chroma"
 COLLECTION_NAME = "paper_chunks"
+
+
+def _chroma_dir() -> Path:
+    """Каталог индекса.
+
+    HNSW не дописывается, если проект лежит в OneDrive: сегмент повреждается
+    при уплотнении. В этом случае индекс хранится в локальном профиле.
+    """
+    override = os.environ.get("OA_CHROMA_PATH")
+    if override:
+        return Path(override)
+    project_dir = Path(__file__).resolve().parents[1] / "data" / "chroma"
+    if "onedrive" in str(project_dir).lower():
+        local = os.environ.get("LOCALAPPDATA")
+        if local:
+            return Path(local) / "oa-source-finder" / "chroma"
+    return project_dir
+
+
+CHROMA_DIR = _chroma_dir()
 
 
 def _cosine(a: list[float], b: list[float]) -> float:
@@ -141,7 +161,10 @@ class EmbeddingIndex:
         try:
             self._collection.upsert(ids=ids, embeddings=vectors, documents=texts, metadatas=metadatas)
         except Exception as exc:  # noqa: BLE001
-            logger.warning("Chroma upsert failed (%s), reset+retry", exc)
+            logger.warning("Chroma upsert failed (%s)", exc)
+            # Сброс всего индекса уместен только пока в нём ещё ничего нет.
+            if self.count() > 0:
+                return
             self.reset_storage()
             if not self.ensure():
                 return
@@ -152,24 +175,68 @@ class EmbeddingIndex:
             return 0
         return int(self._collection.count())
 
-    def query(self, text: str, n_results: int = 40) -> list[dict]:
+    def query(self, text: str, n_results: int = 40, where: dict | None = None) -> list[dict]:
         if not text.strip() or not self.ensure() or self._collection is None or self._model is None:
             return []
         count = self._collection.count()
         if count == 0:
             return []
         n = min(n_results, count)
+        if where:
+            return self._query_by_metadata(text, n, where)
         qvec = self.encode([text])
-        raw = self._collection.query(
-            query_embeddings=qvec,
-            n_results=n,
-            include=["metadatas", "distances"],
-        )
+        kwargs: dict[str, Any] = {
+            "query_embeddings": qvec,
+            "n_results": n,
+            "include": ["metadatas", "distances"],
+        }
+        try:
+            raw = self._collection.query(**kwargs)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Chroma query failed: %s", exc)
+            return []
         out: list[dict] = []
         metas = (raw.get("metadatas") or [[]])[0]
         dists = (raw.get("distances") or [[]])[0]
         for meta, dist in zip(metas, dists):
             sim = 1.0 - float(dist)
+            out.append(
+                {
+                    "paper_id": meta.get("paper_id"),
+                    "chunk_type": meta.get("chunk_type", "body"),
+                    "score": sim,
+                }
+            )
+        return out
+
+    def _query_by_metadata(self, text: str, n_results: int, where: dict) -> list[dict]:
+        """Косинус по уже сохранённым векторам.
+
+        Фильтр where в query() этой версии Chroma роняет индекс (Error finding id),
+        поэтому отбор по метаданным делается через get().
+        """
+        if self._collection is None or self._model is None:
+            return []
+        try:
+            got = self._collection.get(where=where, include=["embeddings", "metadatas"])
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Chroma get failed: %s", exc)
+            return []
+        metas = got.get("metadatas") or []
+        embeddings = got.get("embeddings")
+        if embeddings is None or len(metas) == 0:
+            return []
+        qvec = self.encode([text])
+        if not qvec:
+            return []
+        scored: list[tuple[float, dict]] = []
+        for meta, emb in zip(metas, embeddings):
+            if emb is None or meta is None:
+                continue
+            scored.append((_cosine(qvec[0], [float(x) for x in emb]), meta))
+        scored.sort(key=lambda item: item[0], reverse=True)
+        out: list[dict] = []
+        for sim, meta in scored[:n_results]:
             out.append(
                 {
                     "paper_id": meta.get("paper_id"),
